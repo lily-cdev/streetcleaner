@@ -1,0 +1,27 @@
+{
+    "version": "2.0.0"
+    "tasks": [
+        {
+            "label": "uwu",
+            "type": "shell",
+            "command": "${workspaceFolder}/debug.sh",
+            "args": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "prebuild",
+            "type": "shell",
+            "command": "${workspaceFolder}/prebuild.sh",
+            "args": [],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        }
+    ]
+}
