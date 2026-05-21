@@ -90,6 +90,7 @@ void Kill_Enemy(int Index, float Angle) {
 		}
 		if ((Score & 63) == 0) {
 			Health = min(Health + 1, max_health);
+			Limiter = min(Limiter + 0.25f, 3.0f);
 		}
 	}
 }

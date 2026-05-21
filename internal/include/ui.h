@@ -29,7 +29,6 @@ void Fire();
 void Render_Laser();
 void Preload_Assets();
 void Free_Assets();
-void Eject_Cartridge();
 void Render_Title();
 void Render_Loss();
 void Launch_Strike(bool Barrage);

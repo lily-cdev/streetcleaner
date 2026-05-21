@@ -3,16 +3,6 @@ float Flash_Delta = 0;
 float Bullet_Delta = 0;
 Shell Cartridge = { };
 
-void Eject_Cartridge() {
-	Ejectable = false;
-	Cartridge.Pos.x = Player_Pos.x;
-	Cartridge.Pos.y = Player_Pos.y;
-	Tick_State();
-	Cartridge.Velocity = Scalar * ((State % 200) + 200.0f);
-	Cartridge.Rotation = Laser_Angle + 90;
-	Cartridge.Allocated = true;
-}
-
 void Hitscan(float Angle, Vector2 Pos) {
 	for (int C1 = 0; C1 < enemy_max; C1++) {
 		if (!Enemies[C1].Allocated) {
@@ -39,7 +29,6 @@ void Fire() {
 		Flash_Delta = flash_max;
 		Bullet_Delta = bullet_max;
 		Bullet_Cycle = 0;
-		Ejectable = true;
 	}
 	Hitscan(Laser_Angle, Barrel_Pos);
 }

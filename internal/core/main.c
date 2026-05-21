@@ -6,7 +6,6 @@ bool Running = true;
 bool Resetting = true;
 int Score;
 float Cooldown = 0;
-bool Ejectable = false;
 float Scalar;
 Vector2 Window_Size;
 char City_Name[64];
@@ -22,6 +21,7 @@ Camera2D View = { };
 int Health = max_health;
 int Bullet_Cycle = 0;
 int Bounces = 0;
+float Limiter = 0.9f;
 float Y_Top = 0;
 float Y_Bottom = 0;
 
@@ -97,18 +97,24 @@ int main(header) {
 				Bullet_Delta = 0;
 				Bullet_Cycle = 0;
 				Flash_Delta = 0;
-				Bounces = 3;
+				Bounces = 2;
 			}
 			Render_All();
-			if (IsGestureDetected(GESTURE_TAP)) {
+			bool Tapping = IsGestureDetected(GESTURE_TAP);
+			if (Tapping || IsGestureDetected(GESTURE_HOLD) || IsGestureDetected(
+				GESTURE_DRAG)) {
 				Cursor_Pos = GetTouchPosition(0);
+				Laser_Angle = (atan2(Player_Pos.y - Cursor_Pos.y, Player_Pos.x - Cursor_Pos.x) *
+					RAD2DEG) - 90;
+				Recompute_Barrel();
 				if (Cursor_Pos.y > Scalar * 1160) {
-					Selected = (Cursor_Pos.x < Window_Size.x * 0.5f) ? W_Rifle : W_Strike;
+					if (Tapping) {
+						Selected = (Cursor_Pos.x < Window_Size.x * 0.5f) ? W_Rifle : W_Strike;
+					}
 				} else if (Cooldown <= 0) {
-					Laser_Angle = (atan2(Player_Pos.y - Cursor_Pos.y, Player_Pos.x - Cursor_Pos.x) *
-						RAD2DEG) - 90;
-					Recompute_Barrel();
-					Fire();
+					if (Tapping || Selected == W_Rifle) {
+						Fire();
+					}
 				}
 			}
 			Delta_Time += GetFrameTime();
@@ -131,13 +137,7 @@ int main(header) {
 				}
 			}
 			if (Cooldown > 0) {
-				Cooldown -= GetFrameTime();
-				if (Cooldown > cooldown_max* 0.25 && Ejectable) {
-					Eject_Cartridge();
-				}
-				if (Cooldown < 0) {
-					Cooldown = 0;
-				}
+				Cooldown = max(Cooldown - (GetFrameTime() * Limiter), 0.0f);
 			}
 			break;
 		default:

@@ -47,29 +47,6 @@ void Free_Assets() {
 	UnloadTexture(Sniper);
 }
 
-void Render_Cartridges() {
-	if (Cartridge.Allocated) {
-		DrawRectanglePro((Rectangle) {
-			Cartridge.Pos.x - (Scalar * 12),
-			Cartridge.Pos.y - (Scalar * 3),
-			Scalar * 24,
-			Scalar * 6
-		}, (Vector2) {
-			Scalar * 12,
-			Scalar * 3
-		}, Cartridge.Rotation, BRASS);
-		Cartridge.Pos.x += sin(Cartridge.Rotation * DEG2RAD) * Cartridge.Velocity * GetFrameTime();
-		Cartridge.Pos.y -= cos(Cartridge.Rotation * DEG2RAD) * Cartridge.Velocity * GetFrameTime();
-		if (Cartridge.Velocity > 0) {
-			Cartridge.Velocity = fmax(Cartridge.Velocity - Scalar * GetFrameTime() * base_drag, 0.0f);
-		}
-		if (Cartridge.Pos.x < -Scalar * 24 || Cartridge.Pos.x > Window_Size.x + (Scalar * 24) ||
-			Cartridge.Pos.y < -Scalar * 6 || Cartridge.Pos.y > Window_Size.y + (Scalar * 6)) {
-			Cartridge.Allocated = false;
-		}
-	}
-}
-
 void Render_Corpses() {
 	for (int Counter1 = 0; Counter1 < corpse_max; Counter1++) {
 		if (!Corpses[Counter1].Allocated) {
@@ -237,7 +214,6 @@ void Render_All() {
 	Render_Starbursts();
 	Render_Blood();
 	Render_Corpses();
-	Render_Cartridges();
 	float Half_X = Sniper.width * 0.5f;
 	float Half_Y = Sniper.height * 0.5f;
 	DrawTexturePro(Sniper, (Rectangle){ 0, 0, Sniper.width, Sniper.height }, (Rectangle){ Player_Pos.x,
