@@ -3,6 +3,7 @@
 Texture2D Civilian;
 Texture2D Background;
 Texture2D Blast_Shelter;
+Texture2D Sniper;
 const Color Skins[skin_max] = {
 	(Color){ 141, 85, 36, 255 },
 	(Color){ 198, 134, 66, 255 },
@@ -35,12 +36,15 @@ void Preload_Assets() {
 	Civilian = Load_Texture("civilian.png");
 	Background = Load_Texture("background.png");
 	Blast_Shelter = Load_Texture("shelter.png");
+	Sniper = Load_Texture("sniper.png");
+	SetTextureFilter(Sniper, TEXTURE_FILTER_BILINEAR);
 }
 
 void Free_Assets() {
 	UnloadTexture(Civilian);
 	UnloadTexture(Background);
 	UnloadTexture(Blast_Shelter);
+	UnloadTexture(Sniper);
 }
 
 void Render_Cartridges() {
@@ -144,18 +148,8 @@ void Render_Flash() {
 			Flash_Delta = 0;
 		}
 		float Alpha = (float)(Flash_Delta / flash_max);
-		DrawCircleV(Player_Pos, Scalar * 18, (Color) { 
-			255,
-			127,
-			0,
-			(uint8_t)(Alpha * 255)
-		});
-		DrawCircleV(Player_Pos, Scalar * 12, (Color) { 
-			255,
-			255,
-			0,
-			(uint8_t)(Alpha * 255)
-		});
+		DrawCircleV(Barrel_Pos, Scalar * 9, (Color){ 255, 127, 0, (uint8_t)(Alpha * 255) });
+		DrawCircleV(Barrel_Pos, Scalar * 6, (Color){ 255, 255, 0, (uint8_t)(Alpha * 255) });
 	}
 }
 
@@ -163,7 +157,7 @@ void Render_Bullet() {
 	if (Bullet_Cycle < Bounces) {
 		if (Bullet_Cycle == 0) {
 			Angle = Laser_Angle;
-			Start = Player_Pos;
+			Start = Barrel_Pos;
 		}
 		if (Bullet_Delta > 0) {
 			Bullet_Delta -= GetFrameTime();
@@ -244,6 +238,10 @@ void Render_All() {
 	Render_Blood();
 	Render_Corpses();
 	Render_Cartridges();
+	float Half_X = Sniper.width * 0.5f;
+	float Half_Y = Sniper.height * 0.5f;
+	DrawTexturePro(Sniper, (Rectangle){ 0, 0, Sniper.width, Sniper.height }, (Rectangle){ Player_Pos.x,
+		Player_Pos.y, Sniper.width, Sniper.height }, (Vector2){ Half_X, Half_Y }, Laser_Angle - 180, WHITE);
 	Render_Enemies();
 	Render_Glory_Texts();
 	if (Selected == W_Rifle) {

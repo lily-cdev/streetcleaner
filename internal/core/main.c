@@ -12,6 +12,7 @@ Vector2 Window_Size;
 char City_Name[64];
 Vector2 Player_Pos;
 float Laser_Angle = 90;
+Vector2 Barrel_Pos;
 Weapon Selected = W_Rifle;
 int Screen = S_Title;
 uint32_t State = 0;
@@ -35,6 +36,18 @@ float sqr_f(float Value) {
 	return Value * Value;
 }
 
+void Recompute_Barrel() {
+	float Forward_Length = Scalar * -47.0f;
+	float Right_Offset = Scalar * -13.0f;
+	float Radians = (Laser_Angle + 90) * DEG2RAD;
+	float Cos_A = cosf(Radians);
+	float Sin_A = sinf(Radians);
+	Barrel_Pos = (Vector2){
+		Player_Pos.x + (Forward_Length * Cos_A - Right_Offset * Sin_A),
+		Player_Pos.y + (Forward_Length * Sin_A + Right_Offset * Cos_A)
+	};
+}
+
 int main(header) {
 	SetTargetFPS(frame_rate);
 	InitWindow((debug) ? debug_x : 0, (debug) ? debug_y : 0, "streetcleaner");
@@ -50,6 +63,7 @@ int main(header) {
 	View.zoom = 1;
 	Setup_Fonts();
 	Preload_Assets();
+	Recompute_Barrel();
 	while(Running && !WindowShouldClose()) {
 		switch (Screen) {
 		case S_Title:
@@ -93,6 +107,7 @@ int main(header) {
 				} else if (Cooldown <= 0) {
 					Laser_Angle = (atan2(Player_Pos.y - Cursor_Pos.y, Player_Pos.x - Cursor_Pos.x) *
 						RAD2DEG) - 90;
+					Recompute_Barrel();
 					Fire();
 				}
 			}

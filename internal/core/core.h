@@ -56,6 +56,7 @@ extern bool Ejectable;
 extern char City_Name[64];
 extern Vector2 Player_Pos;
 extern float Laser_Angle;
+extern Vector2 Barrel_Pos;
 extern Weapon Selected;
 extern uint32_t State;
 extern int Screen;

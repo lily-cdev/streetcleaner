@@ -88,7 +88,7 @@ void Kill_Enemy(int Index, float Angle) {
 		if (Score % 10 == 0) {
 			Strike_Charges = min(Strike_Charges + 1, 10);
 		}
-		if (Score & 63 == 0) {
+		if ((Score & 63) == 0) {
 			Health = min(Health + 1, max_health);
 		}
 	}

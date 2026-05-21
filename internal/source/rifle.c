@@ -41,13 +41,13 @@ void Fire() {
 		Bullet_Cycle = 0;
 		Ejectable = true;
 	}
-	Hitscan(Laser_Angle, Player_Pos);
+	Hitscan(Laser_Angle, Barrel_Pos);
 }
 
 void Render_Laser() {
 	int Gap = Scalar * 35;
 	int Width = Scalar * 9;
-	Vector2 Pos = Player_Pos;
+	Vector2 Pos = Barrel_Pos;
 	while (Pos.x > 0 && Pos.x < Window_Size.x && Pos.y > 0 && Pos.y < Window_Size.y) {
 		Pos.x += cosf((Laser_Angle - 90) * DEG2RAD) * Gap;
 		Pos.y += sinf((Laser_Angle - 90) * DEG2RAD) * Gap;
