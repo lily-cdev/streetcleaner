@@ -16,7 +16,8 @@ void Add_Enemy() {
 	Tick_State();
 	for (int Counter = 0; Counter < enemy_max; Counter++) {
 		if (!Enemies[Counter].Allocated) {
-			Enemies[Counter].Pos.x = (State % 720) * Scalar;
+			Enemies[Counter].Pos.x = max(Scalar * 140.0f, ((State % (int)(720.0f - 140.0f)) + 140.0f) *
+			Scalar);
 			Tick_State();
 			Enemies[Counter].Pos.y = ((-32) - (float)(State & 255)) * Scalar;
 			Tick_State();

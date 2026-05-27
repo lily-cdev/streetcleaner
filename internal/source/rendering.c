@@ -4,6 +4,7 @@ Texture2D Civilian;
 Texture2D Background;
 Texture2D Blast_Shelter;
 Texture2D Sniper;
+Texture2D Foundation;
 const Color Skins[skin_max] = {
 	(Color){ 141, 85, 36, 255 },
 	(Color){ 198, 134, 66, 255 },
@@ -37,6 +38,7 @@ void Preload_Assets() {
 	Background = Load_Texture("background.png");
 	Blast_Shelter = Load_Texture("shelter.png");
 	Sniper = Load_Texture("sniper.png");
+	Foundation = Load_Texture("foundation.png");
 	SetTextureFilter(Sniper, TEXTURE_FILTER_BILINEAR);
 }
 
@@ -45,6 +47,7 @@ void Free_Assets() {
 	UnloadTexture(Background);
 	UnloadTexture(Blast_Shelter);
 	UnloadTexture(Sniper);
+	UnloadTexture(Foundation);
 }
 
 void Render_Corpses() {
@@ -211,6 +214,8 @@ void Render_All() {
     ClearBackground(RAYWHITE);
 	BeginMode2D(View);
 	DrawTexture(Background, 0, Scalar * 140, WHITE);
+	DrawTexture(Foundation, Player_Pos.x - (Foundation.width * 0.5f), Player_Pos.y - (Foundation.height *
+		0.5f), WHITE);
 	Render_Starbursts();
 	Render_Blood();
 	Render_Corpses();

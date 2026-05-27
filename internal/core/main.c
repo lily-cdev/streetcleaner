@@ -56,7 +56,7 @@ int main(header) {
 	Window_Size.x = GetScreenWidth();
 	Scalar = Window_Size.x / 720.0f;
 	Window_Size.y = GetScreenHeight();
-	Player_Pos = (Vector2){ Scalar * 20, Window_Size.y * 0.5 };
+	Player_Pos = (Vector2){ Scalar * 70, Window_Size.y * 0.5 };
 	Y_Top = Scalar * 164.0f;
 	Y_Bottom = Scalar * 1004.0f;
 	View.target = (Vector2){ };
@@ -97,28 +97,30 @@ int main(header) {
 				Bullet_Delta = 0;
 				Bullet_Cycle = 0;
 				Flash_Delta = 0;
-				Bounces = 2;
+				Bounces = 1;
 			}
 			Render_All();
 			bool Tapping = IsGestureDetected(GESTURE_TAP);
-			if (Tapping || IsGestureDetected(GESTURE_HOLD) || IsGestureDetected(
-				GESTURE_DRAG)) {
+			if (Tapping && Selected == W_Strike && Cursor_Pos.y <= Scalar * 1160) {
+				Fire();
+			}
+			if ((IsGestureDetected(GESTURE_DRAG) && GetTouchPointCount() > 0) || Tapping) {
 				Cursor_Pos = GetTouchPosition(0);
-				Laser_Angle = (atan2(Player_Pos.y - Cursor_Pos.y, Player_Pos.x - Cursor_Pos.x) *
-					RAD2DEG) - 90;
+				Laser_Angle = (atan2(Player_Pos.y - Cursor_Pos.y, Player_Pos.x - Cursor_Pos.x) * RAD2DEG) -
+					90;
 				Recompute_Barrel();
 				if (Cursor_Pos.y > Scalar * 1160) {
 					if (Tapping) {
 						Selected = (Cursor_Pos.x < Window_Size.x * 0.5f) ? W_Rifle : W_Strike;
 					}
 				} else if (Cooldown <= 0) {
-					if (Tapping || Selected == W_Rifle) {
+					if (Selected == W_Rifle) {
 						Fire();
 					}
 				}
 			}
 			Delta_Time += GetFrameTime();
-			if (Delta_Time >= 5.0f - fmin(Score * 0.125f, 3.0f)) {
+			if (Delta_Time >= 5.0f - fmin(Score * 0.01f, 3.0f)) {
 				Delta_Time = 0;
 				for (int Counter = 0; Counter < group_size; Counter++) {	
 					Add_Enemy();
